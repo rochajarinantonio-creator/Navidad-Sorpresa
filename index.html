@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#092b25">
+<title>Una sorpresa navideña 🎄</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:radial-gradient(circle at top,#18533d 0,#092b25 48%,#061b19 100%);overflow-x:hidden}
+  .snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .flake{position:absolute;top:-20px;color:#fff;opacity:.75;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+  .wrap{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .card{width:min(560px,100%);text-align:center;padding:32px 24px;border:1px solid #d7b86a88;border-radius:28px;
+    background:linear-gradient(145deg,#ffffff12,#ffffff06);box-shadow:0 20px 70px #0006;backdrop-filter:blur(8px)}
+  .badge{display:inline-block;color:#f7d982;border:1px solid #f7d98266;border-radius:99px;padding:7px 14px;font-size:.82rem;letter-spacing:.08em}
+  .tree{font-size:5rem;margin:14px 0 0;filter:drop-shadow(0 0 18px #6dff9a33)}
+  h1{font-size:clamp(2rem,8vw,3.2rem);line-height:1.1;margin:12px 0;color:#ffe7a0}
+  p{color:#e2f0e8;line-height:1.65}
+  button{border:0;border-radius:999px;padding:14px 22px;font-weight:800;font-size:1rem;cursor:pointer;color:#173225;
+    background:linear-gradient(135deg,#ffe7a0,#d6ae50);box-shadow:0 7px 22px #0003;transition:transform .15s}
+  button:hover{transform:translateY(-2px)}
+  .hidden{display:none}
+  .gift{font-size:3.6rem;animation:bounce 1.2s infinite alternate}
+  @keyframes bounce{to{transform:translateY(-9px)}}
+  .question{margin:20px 0 12px;padding:16px;border-radius:16px;background:#ffffff0d;border:1px solid #ffffff20}
+  input{width:min(280px,100%);padding:13px 15px;border-radius:12px;border:1px solid #d7b86a66;background:#071e19;color:white;font-size:1rem}
+  .row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .small{font-size:.82rem;color:#b8d6c5;margin-top:22px}
+  .secret{margin-top:20px;padding:18px;border-radius:18px;background:#c91f3a22;border:1px solid #f3b7c366}
+  .secret h2{color:#ffe7a0}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<main class="wrap">
+  <section class="card">
+    <div class="badge">✨ UNA SORPRESA ESPECIAL ✨</div>
+    <div class="tree">🎄</div>
+    <h1>¡Feliz Navidad!</h1>
+    <p>Alguien preparó una pequeña sorpresa para ti.<br>¿Te animas a descubrirla?</p>
+    <button id="open">🎁 Abrir mi regalo</button>
+
+    <section id="puzzle" class="hidden">
+      <div class="gift">🎁</div>
+      <h2>Primero, un acertijo…</h2>
+      <div class="question">Tengo luces y adornos, me visten cada diciembre.<br>Debajo de mí hay regalos. ¿Qué soy?</div>
+      <p class="small">Escribe tu respuesta para abrir el regalo secreto.</p>
+      <div class="row">
+        <input id="answer" placeholder="Tu respuesta…" autocomplete="off">
+        <button id="check">Resolver ✨</button>
+      </div>
+      <p id="hint" aria-live="polite"></p>
+    </section>
+
+    <section id="surprise" class="secret hidden">
+      <div class="gift">🌟🎅🌟</div>
+      <h2>¡Lo descubriste!</h2>
+      <p><strong>¡Feliz Navidad!</strong> 🎄<br>
+      Que esta Navidad esté llena de alegría, paz, momentos bonitos y muchas sonrisas.
+      ¡Te deseo lo mejor hoy y siempre! ❤️</p>
+      <p>✨ Nunca dejes de creer en la magia de los pequeños detalles. ✨</p>
+    </section>
+    <p class="small">Hecho con cariño y espíritu navideño ❤️</p>
+  </section>
+</main>
+<script>
+  const snow = document.getElementById('snow');
+  for(let i=0;i<38;i++){
+    const f=document.createElement('span'); f.className='flake'; f.textContent=Math.random()>.5?'❄':'•';
+    f.style.left=Math.random()*100+'%'; f.style.animationDuration=(6+Math.random()*12)+'s';
+    f.style.animationDelay=(-Math.random()*18)+'s'; f.style.fontSize=(8+Math.random()*15)+'px';
+    snow.appendChild(f);
+  }
+  document.getElementById('open').addEventListener('click',()=>{
+    document.getElementById('puzzle').classList.remove('hidden');
+    document.getElementById('open').classList.add('hidden');
+  });
+  function check(){
+    const a=document.getElementById('answer').value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    if(['arbol','arbol de navidad','el arbol','el arbol de navidad'].includes(a)){
+      document.getElementById('surprise').classList.remove('hidden');
+      document.getElementById('hint').textContent='¡Respuesta correcta! 🎉';
+    }else{
+      document.getElementById('hint').textContent='Mmm, casi 😄 ¡Pista: es verde y tiene una estrella arriba!';
+    }
+  }
+  document.getElementById('check').addEventListener('click',check);
+  document.getElementById('answer').addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+</script>
+</body>
+</html>
